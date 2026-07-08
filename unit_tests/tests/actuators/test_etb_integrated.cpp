@@ -132,7 +132,7 @@ TEST(etb, failedPedalDisarmsAntilagAndClosesEtbTarget) {
 		.WillRepeatedly([](float, float pedal) { return pedal; });
 	StrictMock<MockMotor> motor;
 	EtbController etb;
-	ASSERT_TRUE(etb.init(DC_Throttle1, &motor, &engineConfiguration->etb, &pedalMap));
+	ASSERT_TRUE(etb.init(DC_Throttle1, &motor, &engineConfiguration->etb, &pedalMap, 0.9f, 0.9f));
 	engine->antilagController.update();
 	ASSERT_FALSE(engine->antilagController.isAntilagCondition);
 	ASSERT_NEAR(20, etb.getSetpoint().value_or(-1), 0.01f);
